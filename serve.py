@@ -63,7 +63,7 @@ MAX_TOOLS = 128
 MAX_IMAGE_BYTES = 5 << 20
 KEEP_RECENT_RESULTS = 12
 FINISH_MARGIN_SEC = 180
-RETRY_WAITS = (5, 15, 30, 60, 120)
+RETRY_WAITS = (5, 15, 30, 60, 120, 180, 300)
 
 FAST_SYSTEM = """You are an expert engineer working on a task in a Linux container. Your tools act inside it: bash \
 (starts in {workdir}), read_file, inspect_image, write_file and edit_file. The container has no internet access.{mcp}
