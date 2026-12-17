@@ -64,7 +64,8 @@ MAX_TOOLS = 128
 MAX_IMAGE_BYTES = 5 << 20
 KEEP_RECENT_RESULTS = 12
 FINISH_MARGIN_SEC = 180
-RETRY_WAITS = (5, 15, 30, 60, 120, 180, 300)
+RETRY_WAITS = (5, 15, 30, 60, 120, 180, 300, 300, 300, 300, 300)
+MAX_RATE_LIMIT_RETRIES = 7
 
 FAST_SYSTEM = """You are an expert engineer working on a task in a Linux container. Your tools act inside it: bash \
 (starts in {workdir}), read_file, inspect_image, write_file and edit_file. The container has no internet access.{mcp}
@@ -619,7 +620,9 @@ class Agent:
     """Streams one model completion with retries and adaptive 400 recovery."""
     reserve = self.finish_margin if reserve is None else reserve
     waits = iter(RETRY_WAITS)
+    attempt = 0
     while True:
+      status_code = None
       try:
         reply = await self.stream(tools, self.messages, tool_choice, reserve, head)
         if reply.finish is None:
@@ -631,6 +634,7 @@ class Agent:
           continue
         if not (exc.status_code in (408, 409, 429) or exc.status_code >= 500):
           raise
+        status_code = exc.status_code
         failure: Exception = exc
       except hu.StreamBadRequest as exc:
         if await self.remedy(tools, str(exc)):
@@ -638,6 +642,9 @@ class Agent:
         raise
       except (openai.APIError, hu.StreamCut) as exc:
         failure = exc
+      attempt += 1
+      if status_code == 429 and attempt > MAX_RATE_LIMIT_RETRIES:
+        raise failure
       wait = next(waits, None)
       if wait is None:
         raise failure
