@@ -38,9 +38,8 @@ import sys
 import types
 from typing import Any
 
-import openai
-
 import harness_utils as hu
+import openai
 import taskbridge
 
 MODEL = os.environ.get("MODEL_NAME", "")
