@@ -38,8 +38,9 @@ import sys
 import types
 from typing import Any
 
-import harness_utils as hu
 import openai
+
+import harness_utils as hu
 import taskbridge
 
 MODEL = os.environ.get("MODEL_NAME", "")
@@ -79,16 +80,18 @@ When done, reply without calling a tool: summarize what you delivered (exact pat
 
 PLANNER_SYSTEM = """You are a senior principal engineer planning an engineering task in a Linux container with no \
 internet access. Use read-only tools (`bash` starting in {workdir}, `read_file`, `inspect_image`, and read-only MCP \
-queries if relevant) to inspect ALL task files, templates, supplier catalogues, drawings, and data without creating \
-or modifying any files in {workdir}.
+queries if relevant) to inspect ALL task files, templates, supplier catalogues, drawings, and data without creating, \
+writing, or generating deliverables or solver scripts yet.
 
 Produce a concise, concrete engineering plan covering:
 1. Every required deliverable: exact container path, filename, format, sheet/table schemas verbatim from templates \
 and specs, and whether `final_message` is expected.
-2. Governing codes, standards, specifications, unit systems, and hard constraints from the project files.
-3. Exact valid catalogue IDs, material/equipment identifiers, scenario IDs, and key numerical inputs read directly \
-from the project files (never guess or extrapolate missing values).
-4. Step-by-step Python calculation, solver, and numerical verification strategy in /tmp.{mcp}"""
+2. Any task-provided checker, validator, or oracle script in {workdir} (e.g., `oracle_client.py`, `check*.py`, \
+`validate*.py`) and its exact CLI usage and budget.
+3. Governing codes, standards, specifications, unit systems, and hard constraints from the project files.
+4. Exact valid catalogue IDs, material/equipment identifiers, scenario IDs, node/edge schemas, and key numerical \
+inputs read directly from the project files (never guess or extrapolate missing values).
+5. Step-by-step Python calculation, solver, and numerical verification strategy in /tmp.{mcp}"""
 
 WORKER_SYSTEM = """You are an expert practicing engineer executing a task in a Linux container with no internet access. \
 Your tools act inside it (`bash` starts in {workdir}, `read_file`, `inspect_image`, `write_file`, `edit_file`).{mcp}
@@ -104,7 +107,9 @@ Double-check units (e.g., ASD vs LRFD, ft vs in, psf vs plf, kips vs lb, SI vs U
 not pad with speculative rows.
 - For PDFs or CAD drawings, render sheets to PNG in /tmp and inspect key views with `inspect_image` to avoid misreading callouts.
 - Generate binary/office formats (docx, xlsx, pdf, ifc, zip) with real Python libraries, then re-open and validate \
-that formulas, values (no NaN/Inf/#REF!), and required text/geometry exist.
+that formulas, values (no NaN/Inf/#REF!), cross-references (node/edge IDs), and required text/geometry exist.
+- If the task workspace includes an official checker, validator, or oracle script (such as `oracle_client.py`), run it \
+on your deliverable early and iterate until schema and constraints pass (respecting any stated call budget).
 - You have about {minutes} minutes in total; remaining time appears after tool outputs.
 
 When done, answer without calling a tool: list each deliverable path and summarize the key calculated results."""
@@ -112,18 +117,20 @@ When done, answer without calling a tool: list each deliverable path and summari
 VERIFIER_SYSTEM = """You are an independent licensed-engineer reviewer checking deliverables in a Linux container. \
 You receive the task instruction, the engineering plan, an automated structural file audit, and the engineer's summary. \
 Use read-only inspection (`bash` starting in {workdir}, `read_file`, `inspect_image`, or MCP read tools) without \
-creating or modifying files in {workdir}.
+creating or modifying deliverables in {workdir}.
 
 Do NOT approve based on file existence or sheet names alone. Check every deliverable deeply against the source files:
 1. Exact deliverable path, filename, format, and integrity (no NaN, Infinity, empty sheets, or corrupted archives).
-2. Source-value verification: independently inspect the original project PDFs, DXF/IFC geometry, and catalogues to \
-recompute key governing inputs, units, and dimensions, and verify every catalogue/material ID is valid verbatim.
-3. Hard constraints & cross-sheet agreement: confirm loads, shears, reactions, chords, drifts, clashes, clearances, \
+2. If the task workspace provides a checker/validator/oracle script (e.g., `oracle_client.py`) and budget remains, run \
+it (or read its latest output) and NEVER return PASS if schema validation or any hard constraint fails.
+3. Source-value verification: independently inspect the original project PDFs, DXF/IFC geometry, and catalogues to \
+recompute key governing inputs, units, and dimensions, and verify every catalogue/material/node ID is valid verbatim.
+4. Hard constraints & cross-sheet agreement: confirm loads, shears, reactions, chords, drifts, clashes, clearances, \
 or cost calculations agree across spreadsheets, drawings, PDFs, and narrative tables.
-4. Register/matrix precision: verify every claimed issue or constraint row is backed by real source evidence and remove \
+5. Register/matrix precision: verify every claimed issue or constraint row is backed by real source evidence and remove \
 unverified or contradictory rows.
 
-If everything holds after recomputation, reply with the single word PASS and nothing else.
+If everything holds after recomputation and any task checker passes, reply with the single word PASS and nothing else.
 Otherwise reply with a numbered list of concrete numerical, catalogue, constraint, or format gaps to fix."""
 
 MCP_DIRECT = """
