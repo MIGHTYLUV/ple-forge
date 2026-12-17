@@ -162,6 +162,11 @@ def test_extract_paths_and_audit_command(tmp_path):
   py_file.write_text("x = 1 + 2\n", encoding="utf-8")
   ifc_file = tmp_path / "model.ifc"
   ifc_file.write_text("ISO-10303-21;\nHEADER;\nENDSEC;\n", encoding="utf-8")
+  bad_ifc = tmp_path / "bad.ifc"
+  bad_ifc.write_text(
+      "ISO-10303-21;\nDATA;\n#20=IfcShapeRepresentation(#11,'Body','SweptSolid',(19));\n",
+      encoding="utf-8",
+  )
   missing_file = tmp_path / "missing.json"
 
   found = hu.extract_candidate_paths(
@@ -171,7 +176,7 @@ def test_extract_paths_and_audit_command(tmp_path):
   assert "/app/files/model.ifc" in found
 
   cmd = hu.build_audit_command(
-      [str(zip_file), str(py_file), str(ifc_file), str(missing_file)]
+      [str(zip_file), str(py_file), str(ifc_file), str(bad_ifc), str(missing_file)]
   )
   # Extract python3 -c '<script>' payload and execute with sys.executable locally
   prefix = "python3 -c "
@@ -190,6 +195,7 @@ def test_extract_paths_and_audit_command(tmp_path):
   assert by_path[str(zip_file)]["ok"] is True
   assert by_path[str(py_file)]["ok"] is True
   assert by_path[str(ifc_file)]["ok"] is True
+  assert by_path[str(bad_ifc)]["ok"] is False
   assert by_path[str(missing_file)]["exists"] is False
 
 
