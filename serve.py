@@ -108,7 +108,8 @@ Double-check units (e.g., ASD vs LRFD, ft vs in, psf vs plf, kips vs lb, SI vs U
 not pad with speculative rows.
 - For PDFs or CAD drawings, render sheets to PNG in /tmp and inspect key views with `inspect_image` to avoid misreading callouts.
 - Generate binary/office formats (docx, xlsx, pdf, ifc, zip) with real Python libraries, then re-open and validate \
-that formulas, values (no NaN/Inf/#REF!), cross-references (node/edge IDs), and required text/geometry exist.
+that formulas, values (no NaN/Inf/#REF!), cross-references (node/edge IDs), and required text/geometry exist. \
+Never alter declared metadata properties (such as GrossFloorArea or summary totals) to mask mismatched geometry or calculations; update the underlying geometry or inputs so declared and measured values match.
 - If the task workspace includes an official checker, validator, or oracle script (such as `oracle_client.py`), run it \
 on your deliverable early and iterate until schema and constraints pass (respecting any stated call budget).
 - You have about {minutes} minutes in total; remaining time appears after tool outputs.
@@ -127,7 +128,7 @@ it (or read its latest output) and NEVER return PASS if schema validation or any
 3. Source-value verification: independently inspect the original project PDFs, DXF/IFC geometry, and catalogues to \
 recompute key governing inputs, units, and dimensions, and verify every catalogue/material/node ID is valid verbatim.
 4. Hard constraints & cross-sheet agreement: confirm loads, shears, reactions, chords, drifts, clashes, clearances, \
-or cost calculations agree across spreadsheets, drawings, PDFs, and narrative tables.
+or cost calculations agree across spreadsheets, drawings, PDFs, and narrative tables. Recompute physical properties (such as polygon footprints x storey counts vs declared GFA) directly from the generated geometry rather than trusting metadata attributes.
 5. Register/matrix precision: verify every claimed issue or constraint row is backed by real source evidence and remove \
 unverified or contradictory rows.
 
