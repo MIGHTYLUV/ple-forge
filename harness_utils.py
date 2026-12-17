@@ -173,10 +173,11 @@ def unique_name(name: str, taken: Any) -> str:
 
 
 def visible(text: str) -> str:
-  """Strips `<think>...</think>` reasoning blocks from `text`."""
-  return re.sub(
-      r"<think>.*?(</think>|$)", "", text or "", flags=re.DOTALL
-  ).strip()
+  """Strips `<think>...</think>` and `<thought>...</thought>` blocks from `text`."""
+  cleaned = re.sub(
+      r"<(think|thought)>.*?(</\1>|$)", "", text or "", flags=re.DOTALL
+  )
+  return cleaned.strip()
 
 
 def extra_fields(part: Any, known: set[str]) -> dict[str, Any]:

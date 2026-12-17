@@ -110,6 +110,7 @@ def test_parse_arguments_and_visible():
   assert json.loads(good["arguments"]) == {"command": "ls -la"}
 
   assert hu.visible("<think>internal</think>Final answer") == "Final answer"
+  assert hu.visible("<thought>Gemma reasoning</thought>OK") == "OK"
   assert hu.visible("<think>unterminated") == ""
 
 
