@@ -167,6 +167,28 @@ def test_extract_paths_and_audit_command(tmp_path):
       "ISO-10303-21;\nDATA;\n#20=IfcShapeRepresentation(#11,'Body','SweptSolid',(19));\n",
       encoding="utf-8",
   )
+  bad_step = tmp_path / "dangling.ifc"
+  bad_step.write_text(
+      "ISO-10303-21;\nDATA;\n#1=IFCBUILDING('g',$,'B',$,$,$,#999,$,$,$,$,$);\nENDSEC;\n",
+      encoding="utf-8",
+  )
+  openpyxl = pytest.importorskip("openpyxl")
+  tmpl_dir = tmp_path / "templates"
+  tmpl_dir.mkdir()
+  twb = openpyxl.Workbook()
+  tws = twb.active
+  tws.title = "Items"
+  tws.append(["item_id", "recommended_type"])
+  twb.save(tmpl_dir / "study_TEMPLATE.xlsx")
+  sub_wb = openpyxl.Workbook()
+  sub_ws = sub_wb.active
+  sub_ws.title = "Items"
+  sub_ws.append(["wrong_col"])
+  xlsx_buf = tmp_path / "study.xlsx"
+  sub_wb.save(xlsx_buf)
+  bad_zip = tmp_path / "bad_schema.zip"
+  with zipfile.ZipFile(bad_zip, "w") as z:
+    z.write(xlsx_buf, arcname="study.xlsx")
   missing_file = tmp_path / "missing.json"
 
   found = hu.extract_candidate_paths(
@@ -175,9 +197,15 @@ def test_extract_paths_and_audit_command(tmp_path):
   assert "/filesystem/task/output/submission.zip" in found
   assert "/app/files/model.ifc" in found
 
-  cmd = hu.build_audit_command(
-      [str(zip_file), str(py_file), str(ifc_file), str(bad_ifc), str(missing_file)]
-  )
+  cmd = hu.build_audit_command([
+      str(zip_file),
+      str(py_file),
+      str(ifc_file),
+      str(bad_ifc),
+      str(bad_step),
+      str(bad_zip),
+      str(missing_file),
+  ])
   # Extract python3 -c '<script>' payload and execute with sys.executable locally
   prefix = "python3 -c "
   assert cmd.startswith(prefix)
@@ -186,6 +214,7 @@ def test_extract_paths_and_audit_command(tmp_path):
   script = shlex.split(cmd)[2]
   proc = subprocess.run(
       [sys.executable, "-c", script],
+      cwd=tmp_path,
       capture_output=True,
       text=True,
       check=True,
@@ -196,6 +225,8 @@ def test_extract_paths_and_audit_command(tmp_path):
   assert by_path[str(py_file)]["ok"] is True
   assert by_path[str(ifc_file)]["ok"] is True
   assert by_path[str(bad_ifc)]["ok"] is False
+  assert by_path[str(bad_step)]["ok"] is False
+  assert by_path[str(bad_zip)]["ok"] is False
   assert by_path[str(missing_file)]["exists"] is False
 
 
