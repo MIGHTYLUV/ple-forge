@@ -1,0 +1,129 @@
+{
+  "format": 1,
+  "dev_set": "85ad6d96fbf76ee64d9fb6339b3bf342b07128a2ebadc0a10f008c95dac01a48",
+  "created": "2026-12-18T07:20:12Z",
+  "harness": {
+    "name": "ple-forge",
+    "model_api": "gemini/gemini-3.5-flash-lite",
+    "tree": "d0915df7df0ee7505bdb0e4adaa419a0f58ab9f159a02067c0c3955378cac7a2",
+    "files": {
+      ".gitattributes": "100644 1d9c79cb1db6179d890e81ee439df97fd4017cf7",
+      ".gitignore": "100644 40ce94beb2f9368f8f229bf1ff3c8065d3228cc0",
+      "LICENSE": "100644 261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64",
+      "README.md": "100644 43e97fa53472169782d1c18289b8782d87364005",
+      "WRITEUP_DRAFT.md": "100644 a8d6afe0925eead134184b447f10fe90e5ea6338",
+      "harness_utils.py": "100644 120b09aa984d312a142a5f639162c01854235717",
+      "pyproject.toml": "100644 8c071373dcf4767eb6dff4331ec9840a2bcc0463",
+      "requirements.txt": "100644 13ba6dbe5a230d71da63dd42ee49e86f580056dc",
+      "scripts/analyze_run.py": "100644 8ef35708956ffbcc32d5d06f78942cf27939c94b",
+      "scripts/humanize_writeup.py": "100644 1f617cda9fa12ab57411f536637291a4528fd4ec",
+      "scripts/run_eval_linux.sh": "100644 d0f6441d2fd847380088e983dc5af15a736a3804",
+      "serve.py": "100644 c194a8dd074ea724fece1245da10f66c3926d0bf",
+      "submission.yaml": "100644 5619c93628555634e66fb5acc79052275765082d",
+      "taskbridge.py": "100644 26cc3d6cf8dbcaed859731ce9a6881f4ca8bfe40",
+      "tests/test_harness.py": "100644 f60bdd14afac073396b53f726573983e70c01846"
+    },
+    "commit": "80ff2cee9e71eccbcc867e2e85ecdc1d7774dc12",
+    "dirty": false
+  },
+  "tasks": {
+    "data-center-site-model": {
+      "dev_set": "85ad6d96fbf76ee64d9fb6339b3bf342b07128a2ebadc0a10f008c95dac01a48",
+      "run": "ple-forge-20261217-143003",
+      "trial": "data-center-site-model__4ewFSbx",
+      "ended": "ok",
+      "reward": 0.0,
+      "tree": "f49c4f1156fbaf5b6b5984444f53b2e3ce272dfb8b18bbf89022ab86db63917f",
+      "files": {
+        "app/files/frontier__DCBim__p6_002/submission/model.ifc": "c145d412cf75863ba7de36261a49e8b634aa6ebe"
+      },
+      "final_message": "0981ad80c0b605db17bb208a5dc514ca19a90d70",
+      "deleted": [],
+      "skipped": []
+    },
+    "data-hall-mep-routing": {
+      "dev_set": "85ad6d96fbf76ee64d9fb6339b3bf342b07128a2ebadc0a10f008c95dac01a48",
+      "run": "ple-forge-20261217-143003",
+      "trial": "data-hall-mep-routing__dyeP9tQ",
+      "ended": "ok",
+      "reward": 0.0,
+      "tree": "f49c4f1156fbaf5b6b5984444f53b2e3ce272dfb8b18bbf89022ab86db63917f",
+      "files": {
+        "app/files/dc_model__hall_seed000_d000__mep_routing/output/solution.py": "86fa548992d09d70d6b6bd2acf374216ad551665"
+      },
+      "final_message": "ff3f42ee9420e50eae2570450bb6eee2a0dfbaab",
+      "deleted": [],
+      "skipped": []
+    },
+    "mv-conveyance-study": {
+      "dev_set": "85ad6d96fbf76ee64d9fb6339b3bf342b07128a2ebadc0a10f008c95dac01a48",
+      "run": "ple-forge-20261217-143003",
+      "trial": "mv-conveyance-study__3h8aRGM",
+      "ended": "ok",
+      "reward": 0.0,
+      "tree": "f49c4f1156fbaf5b6b5984444f53b2e3ce272dfb8b18bbf89022ab86db63917f",
+      "files": {
+        "filesystem/final_batch4__electrical_task12_conveyance_study__blind/output/submission.zip": "5d7afe6cfe5f9d89d61d5a76813b66a38d318dac"
+      },
+      "final_message": "5e907c3797f3dd1a60afd4c0068572514f3fcb36",
+      "deleted": [],
+      "skipped": []
+    },
+    "roof-deck-design": {
+      "dev_set": "85ad6d96fbf76ee64d9fb6339b3bf342b07128a2ebadc0a10f008c95dac01a48",
+      "run": "ple-forge-20261217-143003",
+      "trial": "roof-deck-design__BeCyb32",
+      "ended": "ok",
+      "reward": 0.028571,
+      "tree": "f49c4f1156fbaf5b6b5984444f53b2e3ce272dfb8b18bbf89022ab86db63917f",
+      "files": {
+        "filesystem/final_batch4__structural_task7_roof_deck_design__blind/output/submission.zip": "1cd71f80975dfe96744a35ba5bce052372e5495b"
+      },
+      "final_message": "816e967ee43a1e24ee60fc857e6ca75974f50a95",
+      "deleted": [],
+      "skipped": []
+    },
+    "cooling-water-flush-plan": {
+      "run": "ple-forge-20261218-061205",
+      "trial": "cooling-water-flush-plan__YWXkmDu",
+      "ended": "ok",
+      "reward": 0.077778,
+      "tree": "d0915df7df0ee7505bdb0e4adaa419a0f58ab9f159a02067c0c3955378cac7a2",
+      "dev_set": "85ad6d96fbf76ee64d9fb6339b3bf342b07128a2ebadc0a10f008c95dac01a48",
+      "files": {
+        "filesystem/final_batch4__mechanical_task5_pcw_flush_mop__blind/output/submission.zip": "cf74fd4c9fc1807e4b281038440401bd8ed34129"
+      },
+      "final_message": "a51183914ddd13a84f4e2887ac3e9b6d972b00ea",
+      "deleted": [],
+      "skipped": []
+    },
+    "data-hall-device-takeoff": {
+      "run": "ple-forge-20261218-061205",
+      "trial": "data-hall-device-takeoff__KSfgLXv",
+      "ended": "ok",
+      "reward": 0.156522,
+      "tree": "d0915df7df0ee7505bdb0e4adaa419a0f58ab9f159a02067c0c3955378cac7a2",
+      "dev_set": "85ad6d96fbf76ee64d9fb6339b3bf342b07128a2ebadc0a10f008c95dac01a48",
+      "files": {
+        "filesystem/final_batch4__electrical_task17_ec_0205_d100__blind/output/submission.zip": "61714836ac7f194e2f26e26b54f0e976168a5f2d"
+      },
+      "final_message": "4e3bd805c937970047120248e501e8aa1cb98a50",
+      "deleted": [],
+      "skipped": []
+    },
+    "heat-rejection-life-cycle-cost": {
+      "run": "ple-forge-20261218-061205",
+      "trial": "heat-rejection-life-cycle-cost__aUiDi7o",
+      "ended": "ok",
+      "reward": 0.157143,
+      "tree": "d0915df7df0ee7505bdb0e4adaa419a0f58ab9f159a02067c0c3955378cac7a2",
+      "dev_set": "85ad6d96fbf76ee64d9fb6339b3bf342b07128a2ebadc0a10f008c95dac01a48",
+      "files": {
+        "filesystem/final_batch4__mechanical_task3_ct_heat_lcc__blind/output/submission.zip": "d2b3d7dd2b7dcba2adf3f04287ba03ffecb0c148"
+      },
+      "final_message": "3b36d7249c566394901586620778305265d74251",
+      "deleted": [],
+      "skipped": []
+    }
+  }
+}

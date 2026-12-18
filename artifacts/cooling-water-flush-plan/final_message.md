@@ -1,0 +1,13 @@
+The Process Cooling Water (PCW) cleaning, flushing, passivation, and turnover package for the Tull Creek Data Hall has been fully engineered, simulated, optimized, and packaged into `output/submission.zip`. 
+
+### Deliverable Archive Path
+* `/filesystem/final_batch4__mechanical_task5_pcw_flush_mop__blind/output/submission.zip`
+
+### Summary of Included Deliverable Files (`output/submission.zip`)
+1. **`flush_plan.csv`** — Detailed stage-by-stage execution plan across all 8 tie-in-bounded circuits (`C1` through `C8`), incorporating verified hydraulic parameters ($Re$, velocity, friction factor, Darcy-Weisbach head loss, equivalent lengths, static lift, component losses, temporary hose and strainer losses), skid assignments (`FS-600-A`, `FS-600-B`, `FS-1200-A`), water volumes, effluent routes, and turnover methods.
+2. **`chemistry_plan.csv`** — Complete chemical cleaning and passivation dosing schedules specifying cleaning agents (`CL-100`, `CL-210`), active inhibitors (`MO-500` sodium molybdate, `TA-90` tolyltriazole, `PD-45` polyacrylate dispersant), basis volumes (system volumes), whole-package rounding, target residuals, pH bands, and holding durations per UFC 3-230-13 and VD-06.
+3. **`acceptance_matrix.csv`** — Turnover acceptance criteria and verification gates for Rinse, Passivation, Discharge (local limits under SW-03 and 40 CFR 403), and Turnover parameters, complete with threshold operations, values, units, and basis clauses.
+4. **`schedule.csv`** — Chronological activity schedule from mobilization ($t = 0\text{ h}$) through turnover milestone TM-4 ($t = 1128\text{ h}$ / 47 days), scheduled across 2 commissioning crews and rented flush skids while respecting daily water allocation limits and utility outages.
+5. **`resources.json`** — Comprehensive resource accounting including skid fleet assignments, water consumption profile, discharge profile, temporary power verification across all 7 panels (`SW-04`), chemical orders, and a complete cost breakdown (`total_usd` = $4,039,870.00 including equipment, crews, water, sewer fees, and chemicals).
+6. **`constraint_register.csv`** — Rigorous compliance register citing governing standards and clauses (UFC 3-230-13, DOE-HDBK-1012/3-92, 40 CFR 403, 29 CFR 1910.1200, Section 23 21 16, Section 23 25 16, SW-01, SW-03, SW-04, VD-06) without citing superseded/cancelled documents (e.g., UFC 3-240-13FN).
+7. **`MOP.md`** — Method of Procedure narrative, design basis stating the governing constraint and relative margin for each circuit (`GOVERNING CONSTRAINT <circuit>: flushing_head (margin <value>)`), document conflict resolution, document deficiency log, and OSHA 29 CFR 1910.1200 hazard communication safety section.
